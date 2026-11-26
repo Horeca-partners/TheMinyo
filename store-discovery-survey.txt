@@ -1,0 +1,295 @@
+KOREAN BEAUTY E-COMMERCE — PROJECT DISCOVERY SURVEY
+Audience: Kazakhstan
+
+HOW TO FILL THIS OUT
+Answer in your own words. Short answers are fine; write “not sure” wherever
+you want recommendations. For choices, keep the option(s) you prefer and add
+anything missing. You can answer section by section.
+
+STACK ALREADY DECIDED
+- Frontend: React
+- Backend: Django
+- Fast, temporary data store/cache: Redis
+- Long-term data store: MongoDB
+
+Please answer the questions about how you expect Redis and MongoDB to be used.
+Redis is generally best for temporary or quickly changing data (such as cache,
+sessions, queues, and short-lived carts), while durable business records belong
+in persistent storage. Django does not provide the same built-in MongoDB support
+as it does for relational databases, so we should confirm the preferred MongoDB
+integration before designing the backend.
+
+1. THE BUSINESS IDEA
+
+1.1 What is the store’s name, if decided?
+Answer:
+The Minyo as in korean a beautyful woman
+1.2 Describe the idea in one or two sentences. What should make this store
+different from other beauty shops?
+Answer:
+The idea is shipping genuine products directly from korea with upmarks slightly lower than competitors. At the start of the business we have to get the respect of the concumers, as the local marketplaces are filled with fake products. We will make a point that our stuff is genuine. On top of that as we are dropshipping comp., we can ship the goods ahead of the hype. Why I think we will predict it is that the hype in korea comes to kazakhstan in about a year.
+1.3 Is this a new independent brand, an online shop/reseller, or something else?
+Answer:
+This is a new independent brand, an online shop that will start online with progressing to the offline pop-up style stores, then having a chain of off-line magazines
+1.4 Who will operate the business, and where will it be based?
+Answer:
+We will have two operators at the start: me as a full stack developer and recoinessance, and a executor based in kazakhstan that will have the talk and make the momentum for the brand
+1.5 What are your goals for launch, and what would success look like in the
+first 6–12 months?
+Answer:
+for launch the website must be completed 100% with the underlying infrastructure. Successful launch would be making at least 10000$ in pure profit in the furst 6 months with interrested investores. After a year first several numbers of official distributor titles for multiple korean brands
+1.6 Is there a target launch date, budget, or other important constraint?
+Answer:
+no targget launch date. budget is for the goods only, web dev is done exclusively by me, so 0. Except that no constraints
+2. CUSTOMERS AND MARKET
+
+2.1 Who are your ideal customers (age range, needs, shopping habits, location)?
+Answer:
+young women 16-35. Needs in korean cosmetics ranging from premium to budget. The main auditory must be web native, basically meaning active online hsoppers on websites like ozon, kaspi, wildberries etc. based in kazakhstan
+2.2 Will you sell across all of Kazakhstan, or start with specific cities or
+regions?
+Answer:
+I will start with exclusively almaty, then after the logistics are figured out, we will start conquering the entire kazakhstan area
+2.3 Which languages should the website support at launch?
+[ ] Kazakh  [ ] Russian  [ ] English  [ ] Other:
+Should customers be able to switch languages on every page?
+Answer:
+kazakh, russian, english. that is enough
+2.4 Which currency should prices and checkout use?
+[ ] KZT only  [ ] Other:
+Answer:
+kzt only
+2.5 Are there local competitors or websites whose design or shopping experience
+you like or dislike? What do you like/dislike about them?
+Answer:
+no local designs are similar to one i my head, so we will skip with it. I want to shoot for minimalistic design like ye or gosha rubchinsky have 
+3. PRODUCTS AND DROPSHIPPING
+
+3.1 Which product categories will you sell? (For example: skincare, sunscreen,
+makeup, haircare, masks, sets.)
+Answer:
+everrything you can find at olive young
+3.2 Which Korean brands or suppliers do you plan to offer? Are supplier
+agreements or product feeds already available?
+Answer:
+from start top 100 sellers in olive young
+3.3 Where will products ship from, and who will handle fulfillment?
+Answer:
+they are shipped from korea, I will handle fullfillment, with eventually using claude opus or haikuu agents to automitize the work
+3.4 What are the estimated delivery times, shipping costs, and shipping
+restrictions?
+Answer:
+this is tbd
+3.5 How should the site handle products that become unavailable or whose
+supplier price changes?
+Answer:
+it has to be shown that the product is sold out
+3.6 What product information must be shown? (Ingredients, instructions,
+skin type, country of origin, expiration date, certifications, etc.)
+Answer:
+on main page where all the products are shown, main point of interrest has to be the image of the product, under it, the name of it, and the most important key words like: very sought for serum for example ,omega-3 oil etc.etc.
+3.7 Will products have variants such as size, shade, or bundle options?
+Answer:
+They will if original product has it, but all these details have to be on the product page, to debbloat the main catalogue page
+3.8 Will you need product reviews, customer photos, wishlists, or product
+recommendations?
+Answer:
+it will have to be defferent page like for example theminyo.com/main/product/reviews. where in product page the user have to click on the reviews plaque, and it will send them to different page with reviews on that product with or without photos
+3.9 Do you need batch/expiration tracking, authenticity information, or other
+product-specific trust features?
+Answer:
+yes I do
+4. BRAND AND DESIGN
+
+4.1 Do you already have a logo, brand colors, fonts, product photography, or
+brand guidelines?
+Answer:
+I have only logo. brand colors are burgundy, black and white. for the fonts I will handpick one myself, but as a place holder lets use inter. Product photography will be wip 
+4.2 Describe the desired visual style (for example: clean, premium, playful,
+clinical, editorial, K-beauty inspired).
+Answer:
+clean premium. again like ye or gosha rubchinsky websites with little to no text or bullshit, just pure product seelling
+4.3 Share websites, apps, or images that represent the style you want. What
+specifically should we take inspiration from?
+Answer:
+https://yeezy.com/?srsltid=AYCX9vIIVQstkxmwse0WuP_J8EW28SHt9P9LqHmoxMyQ-4RyEYSgQoZm https://gosharubchinskiy.com/en-kr/collections/seasonal
+4.4 Should the design prioritize mobile phones, desktop, or both equally?
+Answer:
+phones first, then desktop
+4.5 What should customers feel or understand when they first visit the site?
+Answer:
+I want them to feel that if they wont buy here asap, they will lose the access kind of feeling
+5. STOREFRONT AND CUSTOMER EXPERIENCE
+
+5.1 Which pages should the first version include?
+[x] Home
+[x] Product listing/category pages
+[x] Product details
+[x] Search and filters
+[x] Cart
+[x] Checkout
+[x] Customer account/order history
+[ ] About the brand
+[x] Contact/support
+[x] Delivery and returns
+[x] FAQ
+[ ] Blog/beauty guides
+[ ] Other:
+
+5.2 How should customers browse and filter products? (Brand, price, skin type,
+concern, ingredients, rating, availability, etc.)
+Answer:
+like you shown
+5.3 Should users be able to check out as guests, create accounts, or both?
+Answer:
+They have to create accounts to checkout
+5.4 Which sign-in options are needed? (Email/password, phone number, social
+sign-in, one-time code, or none at launch.)
+Answer:
+email password, phone number, social
+5.5 What information should be collected at checkout?
+Answer:
+adress, phone number, name of the reciewer, date of the order
+5.6 Should customers be able to save addresses, reorder, track orders, cancel
+orders, or request returns from their account?
+Answer:
+yes
+5.7 Do you want promotions such as discount codes, bundles, loyalty points,
+referrals, gifts, or subscriptions?
+Answer:
+not yet
+5.8 What support channels should customers use? (Phone, WhatsApp, Telegram,
+email, chat, social media, etc.)
+Answer:
+whatsapp, mail, telegram
+6. PAYMENT, DELIVERY, AND POLICIES IN KAZAKHSTAN
+
+6.1 Which payment methods should be offered? (For example: Kaspi, bank card,
+Apple Pay/Google Pay, bank transfer, cash on delivery.)
+Answer:
+all except cash on delivery
+6.2 Do you already have a payment provider or merchant account?
+Answer:
+no, but have individual merchant account
+6.3 Which delivery companies or services do you expect to use? (For example:
+courier, parcel pickup points, Kazpost, or a local carrier.)
+Answer:
+couriers or local carriers
+6.4 Should customers choose delivery to an address, pickup point, or both?
+Answer:
+both
+6.5 How should shipping prices, delivery estimates, and free-shipping
+thresholds work?
+Answer:
+will talk about it later
+6.6 What are your policies for returns, refunds, damaged goods, and late or
+missing shipments?
+Answer:
+100% return if the good is undamaged or unopened. late or missing shippments 100%
+6.7 Do you have legal, tax, consumer-protection, privacy, or product-import
+requirements that the website must reflect? Are these already reviewed?
+Answer:
+No requirements, will have to do it
+7. ADMINISTRATION AND OPERATIONS
+
+7.1 Who will manage the store, and how many staff/admin roles are needed?
+Answer:
+at first 1 admin, must have to make it dynamic, as in future I feel like ther ewill be need for more, staff lets make 10 hardcoded accounts with generated passwords, and a possibility to make more in future
+7.2 What should staff be able to manage in an admin area? (Products, prices,
+orders, customers, promotions, translations, content, supplier data, etc.)
+Answer:
+lets make it like in discord, where admin can give roles and what they can do on the servers
+7.3 How will product data and stock/availability be updated? (Manually, supplier
+feed/API, spreadsheet import, or another method.)
+Answer:
+manually and spreadsheet at first, then lets think of another way
+7.4 What order statuses and staff workflows do you need?
+Answer:
+traditional
+7.5 Should the system send email, SMS, or messaging-app notifications? Which
+events should trigger them?
+Answer:
+registration verification, ads, order status, otp codes
+7.6 What reports or analytics do you need? (Sales, popular products, conversion,
+returns, supplier performance, etc.)
+Answer:
+all
+8. BACKEND, DATA, AND INTEGRATIONS
+
+8.1 What data should be stored long-term in MongoDB? (For example: products,
+customers, orders, payments, delivery details, reviews, or content.)
+Answer:
+all above
+8.2 What do you expect Redis to store or speed up? (For example: cache,
+sessions, temporary carts, rate limits, or background-job queues.)
+Answer:
+I want redis to make background job. If the user is on main page and looks through catalogue, I want to preload the product pages the user have been looking at for ~.5 seconds, then if they move from the product page on main page, this product page is deloaded from the db
+8.3 Should carts persist when a customer closes the browser or switches
+devices? How long should an abandoned cart be kept?
+Answer:
+They have to persist all time
+8.4 Which external systems must the site connect to? (Payment, delivery,
+supplier, email/SMS, analytics, accounting, social platforms, etc.)
+Answer:
+lets put it aside for the time
+8.5 Are there existing domains, hosting/cloud accounts, APIs, databases, or
+other systems we must use?
+Answer:
+not yet, will do after the local production is rady for deploy
+8.6 What are your expectations for backups, data retention, security, and
+availability?
+Answer:
+highest security available
+8.7 Which should be the source of truth for durable orders, payments, inventory,
+and customer records? Please describe any different expectations.
+Answer:
+lets discuss it after the time comes during development
+8.8 Are you open to choosing a MongoDB-compatible Django integration and
+documenting its trade-offs, or do you require a particular library/provider?
+Answer:
+lets use postgre because I forgot mongodb works not that good with dhjango
+9. NON-FUNCTIONAL REQUIREMENTS
+
+9.1 What matters most at launch? Rank or describe: fast pages, ease of use,
+visual quality, SEO, accessibility, low operating cost, or something else.
+Answer:
+all above
+9.2 Do you expect high traffic, seasonal spikes, or a small initial audience?
+Answer:
+small initial audience
+9.3 Must the website meet any specific accessibility, browser, or device
+requirements?
+Answer:
+it must meet all requirements to run smoothly on all browsers and mobile versions. It must be a priority
+9.4 Should product and editorial pages be optimized for search engines? Are
+there target search terms or content plans?
+Answer:
+no plans, but must do it
+9.5 Do you need analytics, advertising pixels, or consent controls? Which
+services, if known?
+Answer:
+propose best practice when time comes
+10. LAUNCH SCOPE AND PRIORITIES
+
+10.1 What is essential for the first launch? What can wait for a later version?
+Answer:
+working app, for bigger audience, we will upscale, listen to the audience if neededd
+10.2 What is explicitly out of scope?
+Answer:
+No AI made-like design, please make sure to have a plugin to be able to look at my figma desgns 
+10.3 Who will provide translations, product descriptions, images, and policy
+text?
+Answer:
+me
+10.4 What would you like me to deliver first after you complete this survey?
+[ ] Product/technical requirements
+[ ] Website page and user-flow plan
+[ ] Visual direction or wireframes
+[ ] Initial frontend
+[ ] Backend/API design
+[x] Full implementation plan
+[ ] Other:
+
+10.5 Any other requirements, concerns, examples, or ideas?
+Answer:
+lets go with it firsthttps://gosharubchinskiy.com/en-kr/collections/seasonal
