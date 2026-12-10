@@ -1,3 +1,9 @@
+"""Django settings for the Minyo catalog API.
+
+Anything that differs between environments comes from environment variables
+(see .env.example). The fallbacks below are for local development only.
+"""
+
 import os
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -10,6 +16,8 @@ def env_bool(name, default=False):
     return os.environ.get(name, str(default)).lower() in {"1", "true", "yes"}
 
 
+# Security and hosts
+
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY", "local-development-key-do-not-use-in-production"
 )
@@ -21,6 +29,8 @@ ALLOWED_HOSTS = [
     ).split(",")
     if host.strip()
 ]
+
+# Applications and request handling
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -59,6 +69,8 @@ TEMPLATES = [
 ]
 WSGI_APPLICATION = "backend.wsgi.application"
 
+# Database: PostgreSQL when DATABASE_URL is set, otherwise a local SQLite file.
+
 database_url = os.environ.get("DATABASE_URL")
 if database_url:
     parsed_database_url = urlparse(database_url)
@@ -83,6 +95,8 @@ else:
         }
     }
 
+# Cache: Redis when REDIS_URL is set, otherwise Django's in-process memory cache.
+
 redis_url = os.environ.get("REDIS_URL")
 if redis_url:
     CACHES = {
@@ -101,6 +115,8 @@ else:
         }
     }
 
+# Passwords (used by the admin)
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -108,10 +124,14 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
+# Locale
+
 LANGUAGE_CODE = "en"
 TIME_ZONE = "Asia/Almaty"
 USE_I18N = True
 USE_TZ = True
+
+# Static files and model defaults
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
