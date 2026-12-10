@@ -88,8 +88,10 @@ shown in the repository under Settings → Pages, normally
 
 One-time setup: in the repository on GitHub, open Settings → Pages and, under
 "Build and deployment", set Source to "GitHub Actions". With "Deploy from a
-branch" GitHub publishes the repository's files as they are, which shows a
-blank page instead of the storefront.
+branch" GitHub first publishes the repository's files as they are after every
+push, and the workflow then publishes the storefront over them: the site shows
+a blank page for a few seconds and every file in the repository is briefly
+reachable at the site's address.
 
 - The published site is public. Anyone with the address can open it.
 - Only the storefront is published. Pages serves static files, so there is no
