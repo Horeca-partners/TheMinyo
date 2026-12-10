@@ -24,6 +24,7 @@ src/
   styles/              One stylesheet per section, imported by index.css
 scripts/
   figma-export.mjs     Renders each screen to standalone HTML for Figma
+  share.mjs            Shares a build of the site through a Cloudflare tunnel
 ```
 
 ## Run locally
@@ -56,6 +57,27 @@ development. Set `DATABASE_URL` to a PostgreSQL connection string for
 PostgreSQL. Set `REDIS_URL` to enable Redis-backed catalog caching; local
 development otherwise uses Django's in-memory cache. Copy `.env.example` to
 `.env` and export its values in your shell before starting Django.
+
+## Share a preview over the internet
+
+```sh
+npm run share
+```
+
+This prints a temporary public address (`https://….trycloudflare.com`) that
+shows the storefront running on this machine, through a Cloudflare quick
+tunnel. It needs [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)
+installed, but no Cloudflare account and no hosting.
+
+- Anyone with the link can see the site. The link stops working when the
+  command is stopped (Ctrl+C), and each run gets a new one.
+- Visitors get a build of the site that is redone whenever a source file
+  changes, so reloading the link shows the latest work.
+- If Django is running, the catalog API under `/api` is reachable through the
+  link too. The admin is not.
+
+Do not point a tunnel at the dev server (`npm run dev`) instead: it serves any
+file in the project folder to whoever asks, including the local database.
 
 ## Import into Figma
 
