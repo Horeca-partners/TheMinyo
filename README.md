@@ -79,6 +79,21 @@ installed, but no Cloudflare account and no hosting.
 Do not point a tunnel at the dev server (`npm run dev`) instead: it serves any
 file in the project folder to whoever asks, including the local database.
 
+## Hosting on GitHub Pages
+
+Every push to `main` builds the storefront and publishes it to GitHub Pages,
+through the workflow in `.github/workflows/deploy-pages.yml`. The address is
+shown in the repository under Settings → Pages, normally
+`https://horeca-partners.github.io/TheMinyo/`.
+
+One-time setup: in the repository on GitHub, open Settings → Pages and, under
+"Build and deployment", set Source to "GitHub Actions".
+
+- The published site is public. Anyone with the address can open it, even
+  though the repository is private.
+- Only the storefront is published. Pages serves static files, so there is no
+  Django API there and the site shows the demo catalog.
+
 ## Import into Figma
 
 ```sh
