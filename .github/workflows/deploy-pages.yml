@@ -3,6 +3,8 @@
 # One-time setup in the repository: Settings > Pages > Build and deployment >
 # Source: "GitHub Actions". After that, every push to the branch below
 # republishes the site, and "Run workflow" on the Actions tab does it by hand.
+# With Source left on "Deploy from a branch", GitHub also publishes the
+# repository's files as they are, and that can replace this build.
 #
 # Only the storefront is published. Pages serves static files, so there is no
 # Django API there and the site shows the demo catalog.

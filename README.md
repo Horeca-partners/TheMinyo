@@ -87,10 +87,11 @@ shown in the repository under Settings → Pages, normally
 `https://horeca-partners.github.io/TheMinyo/`.
 
 One-time setup: in the repository on GitHub, open Settings → Pages and, under
-"Build and deployment", set Source to "GitHub Actions".
+"Build and deployment", set Source to "GitHub Actions". With "Deploy from a
+branch" GitHub publishes the repository's files as they are, which shows a
+blank page instead of the storefront.
 
-- The published site is public. Anyone with the address can open it, even
-  though the repository is private.
+- The published site is public. Anyone with the address can open it.
 - Only the storefront is published. Pages serves static files, so there is no
   Django API there and the site shows the demo catalog.
 
