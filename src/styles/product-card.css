@@ -1,0 +1,208 @@
+/* Product and category cards. The brand and price styles are also used by
+   the items in the bag drawer. */
+
+.product-card,
+.category-card {
+  min-width: 0;
+}
+
+.category-card {
+  display: block;
+}
+
+.category-name {
+  display: block;
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.product-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.product-image-wrap {
+  overflow: hidden;
+  aspect-ratio: 0.79;
+  background: #ebe8e2;
+  position: relative;
+}
+
+.product-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.product-card:hover .product-image-wrap img,
+.category-card:hover .product-image-wrap img {
+  transform: scale(1.035);
+}
+
+.product-label {
+  position: absolute;
+  top: 13px;
+  left: 12px;
+  padding: 6px 8px;
+  background: rgba(247, 246, 242, 0.9);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.sold-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  border: 1px solid rgba(90, 29, 43, 0.75);
+  color: var(--wine);
+  padding: 8px 12px;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  background: rgba(247, 246, 242, 0.9);
+  white-space: nowrap;
+}
+
+.product-open {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  opacity: 0;
+  transform: translateY(3px);
+  transition: 0.2s;
+}
+
+.product-card:hover .product-open,
+.product-card:focus-within .product-open {
+  opacity: 1;
+  transform: none;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.product-brand {
+  color: #746d66;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.product-category {
+  color: #9b958e;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.product-name {
+  border: 0;
+  background: none;
+  text-align: left;
+  display: block;
+  padding: 8px 0 3px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  /* Room for two lines, so prices line up across a row. */
+  min-height: 53px;
+}
+
+.product-buyline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.product-price {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.quick-add {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  transition: 0.2s;
+}
+
+.quick-add:hover:not(:disabled) {
+  border-color: var(--wine);
+  color: var(--wine);
+}
+
+.quick-add:disabled {
+  color: #a9a39c;
+  cursor: default;
+}
+
+/* ---------- Mobile: 650px and below ---------- */
+
+@media (max-width: 650px) {
+  .product-image-wrap {
+    aspect-ratio: 0.76;
+  }
+
+  .product-label {
+    font-size: 6px;
+    top: 8px;
+    left: 7px;
+    padding: 5px 6px;
+  }
+
+  .product-meta {
+    margin-top: 11px;
+  }
+
+  .product-brand,
+  .product-category {
+    font-size: 7px;
+  }
+
+  .category-name {
+    margin-top: 11px;
+    font-size: 14px;
+  }
+
+  .product-name {
+    font-size: 14px;
+    min-height: 48px;
+  }
+
+  .product-price {
+    font-size: 9px;
+  }
+
+  .product-open {
+    opacity: 1;
+    transform: none;
+    width: 27px;
+    height: 27px;
+  }
+
+  .quick-add {
+    width: 27px;
+    height: 27px;
+  }
+}

@@ -1,0 +1,146 @@
+/* Site header and the search bar that opens below it. */
+
+/* ---------- Site header ---------- */
+
+.site-header {
+  height: 74px;
+  padding: 0 4.2%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 4;
+  background: var(--paper);
+}
+
+.desktop-nav,
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.desktop-nav button,
+.desktop-nav a,
+.header-search,
+.bag-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.desktop-nav button:hover,
+.desktop-nav a:hover {
+  color: var(--wine);
+}
+
+.header-actions {
+  justify-content: flex-end;
+  gap: 23px;
+}
+
+.header-search,
+.bag-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.language-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.language-select select {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 12px 6px 2px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.language-select svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+
+.mobile-menu-button {
+  display: none !important;
+}
+
+/* ---------- Search bar ---------- */
+
+.search-bar {
+  height: 62px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 0 5%;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  position: relative;
+  z-index: 3;
+}
+
+.search-bar input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+}
+
+/* ---------- Mobile: 650px and below ---------- */
+
+@media (max-width: 650px) {
+  .site-header {
+    height: 62px;
+    padding: 0 4%;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex !important;
+    justify-self: start;
+    padding-left: 0;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .header-search {
+    font-size: 0;
+  }
+
+  .header-search svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .language-select {
+    display: none;
+  }
+
+  .bag-button {
+    font-size: 0;
+  }
+
+  .bag-button svg {
+    width: 19px;
+    height: 19px;
+  }
+}

@@ -1,0 +1,152 @@
+/* Product modal: the details dialog opened from a product card. */
+
+.product-modal-backdrop {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.product-modal {
+  width: min(800px, 100%);
+  max-height: min(620px, 94vh);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--paper);
+  position: relative;
+  animation: modal-in 0.2s ease-out;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  background: rgba(247, 246, 242, 0.86);
+}
+
+.modal-image {
+  min-height: 450px;
+  background: #ebe8e2;
+}
+
+.modal-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-content {
+  padding: 48px 38px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.modal-content h2 {
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 14px 0 8px;
+}
+
+.modal-category {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.modal-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin: 25px 0;
+}
+
+.modal-content > p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.modal-price-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+
+.modal-price-row strong {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.modal-add {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.modal-note {
+  margin-top: 14px;
+  font-size: 6px;
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@keyframes modal-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0.7;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Mobile: 650px and below ---------- */
+
+@media (max-width: 650px) {
+  .product-modal {
+    display: block;
+    max-width: 430px;
+    max-height: 90vh;
+  }
+
+  .modal-image {
+    min-height: 0;
+    height: min(38vh, 300px);
+  }
+
+  .modal-image img {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .modal-content {
+    padding: 27px 24px 23px;
+  }
+
+  .modal-content h2 {
+    font-size: 25px;
+    max-width: 300px;
+  }
+
+  .modal-rule {
+    margin: 16px 0;
+  }
+
+  .modal-content > p {
+    margin: 8px 0 10px;
+  }
+
+  .modal-price-row {
+    padding: 14px 0;
+  }
+}

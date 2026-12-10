@@ -1,0 +1,105 @@
+/* The sections that list things to buy: the category grid on the home page,
+   and the list of pieces on the home page and on each shop page. The cards
+   themselves are styled in product-card.css. */
+
+/* ---------- Sections ---------- */
+
+.category-section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.pieces-section {
+  padding-bottom: 72px;
+}
+
+.shop-section {
+  padding-top: 72px;
+  padding-bottom: 88px;
+}
+
+/* ---------- Category links and piece count ---------- */
+
+.catalog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.category-chip {
+  background: none;
+  padding: 0;
+  border: 0;
+  color: #96908a;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.category-chip:hover,
+.category-chip.active {
+  color: var(--wine);
+}
+
+.result-count {
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* ---------- Empty state ---------- */
+
+.no-results {
+  padding: 60px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- Mobile: 650px and below ---------- */
+
+@media (max-width: 650px) {
+  .category-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .pieces-section {
+    padding-bottom: 48px;
+  }
+
+  .shop-section {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .catalog-toolbar {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .category-list {
+    gap: 15px 19px;
+  }
+
+  .category-chip {
+    font-size: 7px;
+  }
+
+  .result-count {
+    font-size: 7px;
+    padding-top: 1px;
+  }
+}

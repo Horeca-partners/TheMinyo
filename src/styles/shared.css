@@ -1,0 +1,241 @@
+/* Building blocks used by more than one section.
+   Section stylesheets are imported after this file, so they can override it. */
+
+/* ---------- Type: where Space Mono is used ---------- */
+
+/* Text is set in Space Grotesk unless listed here. Labels, navigation,
+   prices and other small "data" text are set in Space Mono. */
+.eyebrow,
+.text-link,
+.button-primary,
+.desktop-nav button,
+.desktop-nav a,
+.header-search,
+.bag-button,
+.language-select select,
+.category-chip,
+.result-count,
+.product-label,
+.sold-stamp,
+.product-brand,
+.product-category,
+.product-price,
+.drawer-count,
+.quantity-control span,
+.subtotal-row,
+.modal-category,
+.modal-price-row strong,
+.modal-note,
+.mobile-menu > button,
+.mobile-menu > a,
+.site-footer p,
+.footer-column a,
+.footer-column button,
+.footer-stamp,
+.footer-bottom {
+  font-family: var(--mono);
+}
+
+/* ---------- Wordmark (header, footer, mobile menu) ---------- */
+
+.wordmark {
+  justify-self: center;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  position: relative;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wordmark span {
+  position: absolute;
+  font-size: 8px;
+  letter-spacing: 0;
+  top: -4px;
+  right: -9px;
+}
+
+/* ---------- Eyebrow label ---------- */
+
+.eyebrow {
+  font-size: 8px;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+/* ---------- Buttons and links ---------- */
+
+.button-primary {
+  min-height: 47px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  transition: background 0.2s, color 0.2s;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.text-link {
+  background: none;
+  border: 0;
+  padding: 0 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
+}
+
+.text-link:hover {
+  color: var(--wine);
+  border-color: var(--wine);
+}
+
+.icon-button {
+  border: 0;
+  background: none;
+  padding: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Section padding and intro ---------- */
+
+.section-pad {
+  padding-left: 8.3%;
+  padding-right: 8.3%;
+}
+
+/* A small label, then a title or a line of text, with a link on the right. */
+.section-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.section-intro .eyebrow {
+  display: block;
+}
+
+.section-intro h1 {
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 14px 0 0;
+}
+
+.section-intro p {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ---------- Card grid (categories and products) ---------- */
+
+/* Cards flow into as many rows as they need, so the page grows and shrinks
+   with the catalog. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 16px;
+}
+
+/* ---------- Overlays (mobile menu, bag drawer, product modal) ---------- */
+
+.mobile-menu-backdrop,
+.drawer-backdrop,
+.product-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 23, 21, 0.45);
+  z-index: 20;
+  animation: fade-in 0.18s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drawer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 43px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+
+.drawer-heading > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* ---------- Tablet: 900px and below ---------- */
+
+@media (max-width: 900px) {
+  .section-pad {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 14px;
+  }
+}
+
+/* ---------- Mobile: 650px and below ---------- */
+
+@media (max-width: 650px) {
+  .wordmark {
+    font-size: 22px;
+  }
+
+  .section-intro {
+    margin-bottom: 26px;
+  }
+
+  .section-intro h1 {
+    font-size: 32px;
+  }
+
+  .section-intro p {
+    max-width: 230px;
+    font-size: 10px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 11px;
+  }
+}

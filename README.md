@@ -4,6 +4,28 @@ Mobile-first React storefront and Django catalog API for the initial Minyo
 concept. The current catalog and prices are illustrative demo content only.
 This build does not accept orders or payments and is not ready for production.
 
+## Project layout
+
+```text
+backend/               Django project: settings, root URLs, WSGI entry point
+catalog/               Django app: Product model, admin and the JSON API
+index.html             Vite entry page
+src/
+  main.jsx             Mounts the React app and loads the styles
+  store/
+    App.jsx            Owns the shared state and picks the page to show
+    components/        The pages (HomePage, ShopPage) and their parts
+    hooks/             Stateful logic: catalog loading, cart, language, route
+    catalog.js         Product helpers: categories, filtering, price format
+    routes.js          Page addresses, e.g. #/shop/serum
+    translations.js    Interface copy in English, Russian and Kazakh
+    products.js        Demo catalog, shown until the API returns products
+    links.js           Contact and social links (placeholders)
+  styles/              One stylesheet per section, imported by index.css
+scripts/
+  figma-export.mjs     Renders each screen to standalone HTML for Figma
+```
+
 ## Run locally
 
 ### Storefront
@@ -35,10 +57,54 @@ PostgreSQL. Set `REDIS_URL` to enable Redis-backed catalog caching; local
 development otherwise uses Django's in-memory cache. Copy `.env.example` to
 `.env` and export its values in your shell before starting Django.
 
+## Import into Figma
+
+```sh
+npm run figma:export
+```
+
+This writes one standalone HTML file per screen to `figma-export/en/`:
+
+| File                                    | Screen                                |
+| --------------------------------------- | ------------------------------------- |
+| `home.html`                             | The home page                         |
+| `shop.html`                             | One category's shop page              |
+| `search.html`, `search-no-results.html` | Search open, with and without matches |
+| `mobile-menu.html`                      | Navigation drawer (phone widths)      |
+| `bag.html`, `bag-empty.html`            | Bag drawer, with items and empty      |
+| `product.html`, `product-sold-out.html` | Product details dialog                |
+
+Each file has its styles, images and fonts embedded and contains no
+JavaScript, so it looks the same wherever it is opened. The layout still
+follows the viewport: import at 1440px for desktop and 390px for phone. The
+screens show the demo catalog from `src/store/products.js`.
+
+Options go after `--`:
+
+- `--lang=en,ru,kk` exports other languages, each to its own folder.
+- `--remote-assets` links images and fonts instead of embedding them. Files
+  shrink from about 2 MB to about 50 KB, but whatever imports them then needs
+  network access.
+
+To bring the screens into Figma, use one of:
+
+- **Figma's MCP server**, from Claude Code or another supported client. Ask
+  the agent to convert a file with `html_to_figma`, or start `npm run dev` and
+  ask it to capture the running site ("code to canvas").
+- **The html.to.design plugin.** Drop a file on its File tab and choose the
+  viewports.
+- **A capture extension** (Figma's or html.to.design's), on a file opened in
+  the browser or on the running site.
+
+`figma-export/` is generated and not committed. Run the command again after
+changing the storefront.
+
 ## First-edition scope
 
-- Product catalog with category filtering, search, product details, availability,
-  and KZT display.
+- Home page with shop-by-category cards and the full list of pieces, a shop
+  page per category, search, product details, availability, and KZT display.
+  Categories are taken from the catalog: a product in a new category adds its
+  card, link and shop page.
 - Responsive layout, English/Russian/Kazakh interface copy, persistent browser
   cart, and a checkout preview.
 - Django product model, read-only catalog/health endpoints, product admin, and
@@ -56,5 +122,5 @@ development otherwise uses Django's in-memory cache. Copy `.env.example` to
 - Configure production secrets, HTTPS, backups, monitoring, rate limits, and
   deployment-specific security settings.
 
-The newsletter form and checkout button are presentation-only. Contact/social
-links are placeholders until official accounts and support details are set.
+The checkout button is presentation-only. Contact/social links are
+placeholders until official accounts and support details are set.

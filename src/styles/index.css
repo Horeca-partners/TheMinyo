@@ -1,0 +1,22 @@
+/* Storefront styles, one file per section of the page.
+
+   Order matters: base.css and shared.css come first so that the section files
+   after them can override the shared building blocks.
+
+   Two breakpoints are used throughout: 900px (tablet) and 650px (mobile).
+   Each file keeps its own responsive rules at the bottom. */
+
+@import "./base.css";
+@import "./shared.css";
+
+/* Page sections, top to bottom */
+@import "./header.css";
+@import "./catalog.css";
+@import "./product-card.css";
+@import "./about.css";
+@import "./footer.css";
+
+/* Panels that open over the page */
+@import "./mobile-menu.css";
+@import "./bag-drawer.css";
+@import "./product-modal.css";

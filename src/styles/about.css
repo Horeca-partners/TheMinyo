@@ -1,0 +1,52 @@
+/* About: the "our point of view" text that closes the home page. */
+
+.about-section {
+  border-top: 1px solid var(--line);
+  padding-top: 72px;
+  padding-bottom: 88px;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 408px;
+}
+
+.about-copy h2 {
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.about-copy p {
+  max-width: 340px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.about-copy .text-link {
+  margin-top: 8px;
+}
+
+/* ---------- Mobile: 650px and below ---------- */
+
+@media (max-width: 650px) {
+  .about-section {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .about-copy h2 {
+    font-size: 32px;
+  }
+
+  .about-copy p {
+    font-size: 10px;
+  }
+}
